@@ -1,0 +1,57 @@
+From f6ac613d7722ca28c3b5f92042d6834f12f457c1 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 16:19:16 +0800
+Subject: [PATCH] fix tachira
+
+
+diff --git a/src/main/java/org/bukkit/command/defaults/TachiraCommand.java b/src/main/java/org/bukkit/command/defaults/TachiraCommand.java
+index 6cb302e0..094fb5be 100644
+--- a/src/main/java/org/bukkit/command/defaults/TachiraCommand.java
++++ b/src/main/java/org/bukkit/command/defaults/TachiraCommand.java
+@@ -26,13 +26,18 @@ public class TachiraCommand extends BukkitCommand {
+         }
+ 
+         if (args[0].equalsIgnoreCase("info")) {
+-            sender.sendMessage(ChatColor.WHITE + "------------ Server Info ------------");
+-            sender.sendMessage(ChatColor.WHITE + "Server name: " + ChatColor.RED + Bukkit.getName());
+-            sender.sendMessage(ChatColor.WHITE + "Server Version: " + ChatColor.RED + Bukkit.getBukkitVersion());
++            tachiraInfo(sender);
+         } else {
+             sender.sendMessage("Usage: /tachira <Options>");
+         }
+ 
+         return true;
+     }
++
++    public static void tachiraInfo(@NotNull CommandSender sender) {
++        sender.sendMessage(ChatColor.WHITE + "------------ Server Info ------------");
++        sender.sendMessage(ChatColor.WHITE + "Server name: " + ChatColor.RED + Bukkit.getName());
++        sender.sendMessage(ChatColor.WHITE + "Server Version: " + ChatColor.RED + Bukkit.getBukkitVersion());
++        sender.sendMessage(ChatColor.WHITE + "Git Hash: " + ChatColor.RED + Bukkit.getVersion());
++    }
+ }
+diff --git a/src/main/java/org/bukkit/command/defaults/VersionCommand.java b/src/main/java/org/bukkit/command/defaults/VersionCommand.java
+index 23aef495..ff6c4662 100644
+--- a/src/main/java/org/bukkit/command/defaults/VersionCommand.java
++++ b/src/main/java/org/bukkit/command/defaults/VersionCommand.java
+@@ -40,8 +40,7 @@ public class VersionCommand extends BukkitCommand {
+         if (!testPermission(sender)) return true;
+ 
+         if (args.length == 0) {
+-            sender.sendMessage("This server is running " + ChatColor.RED + Bukkit.getName() + ChatColor.RESET + " version " + ChatColor.RED + Bukkit.getVersion() + " (Implementing API version " + Bukkit.getBukkitVersion() + ")");
+-            sendVersion(sender);
++            TachiraCommand.tachiraInfo(sender);
+         } else {
+             StringBuilder name = new StringBuilder();
+ 
+@@ -151,6 +150,7 @@ public class VersionCommand extends BukkitCommand {
+     private boolean versionTaskStarted = false;
+     private long lastCheck = 0;
+ 
++    @Deprecated
+     private void sendVersion(@NotNull CommandSender sender) {
+         if (hasVersion) {
+             if (System.currentTimeMillis() - lastCheck > 21600000) {
+-- 
+2.56.1
+
