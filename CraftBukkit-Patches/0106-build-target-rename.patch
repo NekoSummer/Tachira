@@ -1,0 +1,21 @@
+From e330ae2595f8affa4cbaef3fd4f3ad945f5ae5b8 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 17:10:08 +0800
+Subject: [PATCH] build target rename
+
+
+diff --git a/pom.xml b/pom.xml
+index c2d4aa57f..29c4fd13e 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -138,6 +138,7 @@
+ 
+     <!-- This builds a completely 'ready to start' jar with all dependencies inside -->
+     <build>
++        <finalName>tachira-${minecraft.version}</finalName>
+         <plugins>
+             <plugin>
+                 <groupId>net.md-5</groupId>
+-- 
+2.56.1
+
