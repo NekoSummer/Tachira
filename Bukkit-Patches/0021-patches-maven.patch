@@ -1,0 +1,130 @@
+From 0d15034fa522c9613cbe5934925bc7c860be8001 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 16:08:25 +0800
+Subject: [PATCH] patches-maven
+
+
+diff --git a/pom.xml b/pom.xml
+index fb458714..c475df4c 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -83,6 +83,18 @@
+             <version>1.9.27</version>
+             <scope>provided</scope>
+         </dependency>
++        <dependency>
++            <groupId>org.apache.maven.resolver</groupId>
++            <artifactId>maven-resolver-api</artifactId>
++            <version>2.0.20</version>
++            <scope>provided</scope>
++        </dependency>
++        <dependency>
++            <groupId>org.apache.maven.resolver</groupId>
++            <artifactId>maven-resolver-supplier-mvn3</artifactId>
++            <version>2.0.20</version>
++            <scope>provided</scope>
++        </dependency>
+         <!-- annotations -->
+         <dependency>
+             <groupId>org.jetbrains</groupId>
+diff --git a/src/main/java/org/bukkit/plugin/java/LibraryLoader.java b/src/main/java/org/bukkit/plugin/java/LibraryLoader.java
+index c8f28a2f..91d3a4a3 100644
+--- a/src/main/java/org/bukkit/plugin/java/LibraryLoader.java
++++ b/src/main/java/org/bukkit/plugin/java/LibraryLoader.java
+@@ -10,29 +10,18 @@ import java.util.Arrays;
+ import java.util.List;
+ import java.util.logging.Level;
+ import java.util.logging.Logger;
+-import org.apache.maven.repository.internal.MavenRepositorySystemUtils;
+ import org.bukkit.plugin.PluginDescriptionFile;
+-import org.eclipse.aether.DefaultRepositorySystemSession;
+ import org.eclipse.aether.RepositorySystem;
++import org.eclipse.aether.RepositorySystemSession;
+ import org.eclipse.aether.artifact.Artifact;
+ import org.eclipse.aether.artifact.DefaultArtifact;
+ import org.eclipse.aether.collection.CollectRequest;
+-import org.eclipse.aether.connector.basic.BasicRepositoryConnectorFactory;
+ import org.eclipse.aether.graph.Dependency;
+-import org.eclipse.aether.impl.DefaultServiceLocator;
+-import org.eclipse.aether.repository.LocalRepository;
+ import org.eclipse.aether.repository.RemoteRepository;
+-import org.eclipse.aether.repository.RepositoryPolicy;
+ import org.eclipse.aether.resolution.ArtifactResult;
+ import org.eclipse.aether.resolution.DependencyRequest;
+ import org.eclipse.aether.resolution.DependencyResolutionException;
+ import org.eclipse.aether.resolution.DependencyResult;
+-import org.eclipse.aether.spi.connector.RepositoryConnectorFactory;
+-import org.eclipse.aether.spi.connector.transport.TransporterFactory;
+-import org.eclipse.aether.transfer.AbstractTransferListener;
+-import org.eclipse.aether.transfer.TransferCancelledException;
+-import org.eclipse.aether.transfer.TransferEvent;
+-import org.eclipse.aether.transport.http.HttpTransporterFactory;
+ import org.jetbrains.annotations.NotNull;
+ import org.jetbrains.annotations.Nullable;
+ 
+@@ -41,35 +30,43 @@ class LibraryLoader
+ 
+     private final Logger logger;
+     private final RepositorySystem repository;
+-    private final DefaultRepositorySystemSession session;
++    private final RepositorySystemSession session;
+     private final List<RemoteRepository> repositories;
+ 
+     public LibraryLoader(@NotNull Logger logger)
+     {
+         this.logger = logger;
+ 
+-        DefaultServiceLocator locator = MavenRepositorySystemUtils.newServiceLocator();
+-        locator.addService( RepositoryConnectorFactory.class, BasicRepositoryConnectorFactory.class );
+-        locator.addService( TransporterFactory.class, HttpTransporterFactory.class );
++        this.repository = new org.eclipse.aether.supplier.RepositorySystemSupplier().get();
+ 
+-        this.repository = locator.getService( RepositorySystem.class );
+-        this.session = MavenRepositorySystemUtils.newSession();
++        RepositorySystemSession.SessionBuilder sessionBuilder =
++                new org.eclipse.aether.supplier.SessionBuilderSupplier(this.repository).get();
+ 
+-        session.setChecksumPolicy( RepositoryPolicy.CHECKSUM_POLICY_FAIL );
+-        session.setLocalRepositoryManager( repository.newLocalRepositoryManager( session, new LocalRepository( "libraries" ) ) );
+-        session.setTransferListener( new AbstractTransferListener()
+-        {
++        sessionBuilder.withLocalRepositories(
++                new org.eclipse.aether.repository.LocalRepository(new java.io.File("libraries").toPath())
++        );
++
++        sessionBuilder.setTransferListener(new org.eclipse.aether.transfer.AbstractTransferListener() {
+             @Override
+-            public void transferStarted(@NotNull TransferEvent event) throws TransferCancelledException
+-            {
+-                logger.log( Level.INFO, "Downloading {0}", event.getResource().getRepositoryUrl() + event.getResource().getResourceName() );
++            public void transferStarted(org.eclipse.aether.transfer.TransferEvent event) {
++                logger.log(java.util.logging.Level.INFO, "Downloading {0}",
++                        event.getResource().getRepositoryUrl() + event.getResource().getResourceName());
+             }
+-        } );
+-        session.setSystemProperties(System.getProperties());
+-
+-        session.setReadOnly();
+-
+-        this.repositories = repository.newResolutionRepositories( session, Arrays.asList( new RemoteRepository.Builder( "central", "default", "https://repo.maven.apache.org/maven2" ).build() ) );
++        });
++        sessionBuilder.setSystemProperties(System.getProperties());
++
++        this.session = sessionBuilder.build();
++
++        this.repositories = repository.newResolutionRepositories(
++                session,
++                Arrays.asList(
++                        new RemoteRepository.Builder(
++                                "central",
++                                "default",
++                                "https://repo.maven.apache.org/maven2"
++                        ).build()
++                )
++        );
+     }
+ 
+     @Nullable
+-- 
+2.56.1
+

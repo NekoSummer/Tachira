@@ -1,0 +1,34 @@
+From 15db09aceedf2334b5eeed70379461e1f5f19117 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 16:08:25 +0800
+Subject: [PATCH] patches-maven
+
+
+diff --git a/pom.xml b/pom.xml
+index dc4e54347..c2d4aa57f 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -102,6 +102,12 @@
+             <version>1.9.27</version>
+             <scope>runtime</scope>
+         </dependency>
++        <dependency>
++            <groupId>org.apache.maven.resolver</groupId>
++            <artifactId>maven-resolver-supplier-mvn3</artifactId>
++            <version>2.0.20</version>
++            <scope>runtime</scope>
++        </dependency>
+         <dependency>
+             <groupId>org.apache.logging.log4j</groupId>
+             <artifactId>log4j-slf4j-impl</artifactId>
+@@ -304,6 +310,7 @@
+                                 </relocation>
+                             </relocations>
+                             <transformers>
++                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                                 <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                     <resource>META-INF/services/java.sql.Driver</resource>
+                                 </transformer>
+-- 
+2.56.1
+

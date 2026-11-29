@@ -1,0 +1,21 @@
+From df392f5077941b901365bcd3faac250d20cb86e1 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 15:28:42 +0800
+Subject: [PATCH] update maven plugins-2
+
+
+diff --git a/.gitignore b/.gitignore
+index e431e343..99b4f456 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -12,6 +12,7 @@
+ 
+ # maven
+ /target
++dependency-reduced-pom.xml
+ 
+ # vim
+ .*.sw[a-p]
+-- 
+2.56.1
+
