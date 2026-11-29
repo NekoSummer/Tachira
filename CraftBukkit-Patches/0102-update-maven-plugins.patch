@@ -1,0 +1,40 @@
+From 6628dda090e022303eaa6c5700cc72e759a7afbb Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 15:23:25 +0800
+Subject: [PATCH] update maven plugins
+
+
+diff --git a/pom.xml b/pom.xml
+index 38ecf36e5..dc4e54347 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -167,7 +167,7 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-jar-plugin</artifactId>
+-                <version>3.2.0</version>
++                <version>3.5.1</version>
+                 <configuration>
+                     <archive>
+                         <manifest>
+@@ -208,7 +208,7 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-shade-plugin</artifactId>
+-                <version>3.2.3</version>
++                <version>3.6.2</version>
+                 <executions>
+                     <execution>
+                         <phase>package</phase>
+@@ -336,7 +336,7 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-surefire-plugin</artifactId>
+-                <version>2.12.4</version>
++                <version>3.6.1</version>
+                 <configuration>
+                     <workingDirectory>${basedir}/target/test-server</workingDirectory>
+                     <excludes>
+-- 
+2.56.1
+

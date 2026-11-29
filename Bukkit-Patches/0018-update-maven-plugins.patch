@@ -1,0 +1,40 @@
+From 64e4f4b2f758e9fc60b167daf8b5cf335849b389 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 15:23:25 +0800
+Subject: [PATCH] update maven plugins
+
+
+diff --git a/pom.xml b/pom.xml
+index cb44c797..fb458714 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -129,7 +129,7 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-compiler-plugin</artifactId>
+-                <version>3.8.1</version>
++                <version>3.16.0</version>
+                 <configuration>
+                     <!-- we use the Eclipse compiler as it doesn't need a JDK -->
+                     <compilerId>eclipse</compilerId>
+@@ -150,7 +150,7 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-jar-plugin</artifactId>
+-                <version>3.2.0</version>
++                <version>3.5.1</version>
+                 <configuration>
+                     <archive>
+                         <manifest>
+@@ -165,7 +165,7 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-shade-plugin</artifactId>
+-                <version>3.2.3</version>
++                <version>3.6.2</version>
+                 <executions>
+                     <execution>
+                         <phase>package</phase>
+-- 
+2.56.1
+
