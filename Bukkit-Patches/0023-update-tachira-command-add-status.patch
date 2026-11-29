@@ -1,0 +1,38 @@
+From 361c80bff7e2a4a969b359f886212f6e23cfb308 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 16:35:25 +0800
+Subject: [PATCH] update tachira command add status
+
+
+diff --git a/src/main/java/org/bukkit/command/defaults/TachiraCommand.java b/src/main/java/org/bukkit/command/defaults/TachiraCommand.java
+index 094fb5be..09a4aeaa 100644
+--- a/src/main/java/org/bukkit/command/defaults/TachiraCommand.java
++++ b/src/main/java/org/bukkit/command/defaults/TachiraCommand.java
+@@ -27,6 +27,8 @@ public class TachiraCommand extends BukkitCommand {
+ 
+         if (args[0].equalsIgnoreCase("info")) {
+             tachiraInfo(sender);
++        } else if (args[0].equalsIgnoreCase("status")) {
++            tachiraStatus(sender);
+         } else {
+             sender.sendMessage("Usage: /tachira <Options>");
+         }
+@@ -40,4 +42,15 @@ public class TachiraCommand extends BukkitCommand {
+         sender.sendMessage(ChatColor.WHITE + "Server Version: " + ChatColor.RED + Bukkit.getBukkitVersion());
+         sender.sendMessage(ChatColor.WHITE + "Git Hash: " + ChatColor.RED + Bukkit.getVersion());
+     }
++
++    private static void tachiraStatus(@NotNull CommandSender sender) {
++        Runtime rt = Runtime.getRuntime();
++        long useM = (rt.totalMemory() - rt.freeMemory()) / 1024 / 1024;
++        long maxM = rt.maxMemory() / 1024 / 1024;
++        int pluginCount = Bukkit.getPluginManager().getPlugins().length;
++
++        sender.sendMessage(ChatColor.WHITE + "------------ Server Status ------------");
++        sender.sendMessage(ChatColor.WHITE + "Memory: " + useM + "MB / " + maxM + "MB");
++        sender.sendMessage(ChatColor.WHITE + "Loaded Plugins: " + pluginCount + "(Plugin)");
++    }
+ }
+-- 
+2.56.1
+
