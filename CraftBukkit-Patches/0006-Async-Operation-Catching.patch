@@ -1,4 +1,4 @@
-From cd2960b8aa55432c6ceb1dbc60aac219fe8872d1 Mon Sep 17 00:00:00 2001
+From e458bf6980b170158bd687f1847428851662b4e2 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Tue, 25 Mar 2014 16:10:01 +1100
 Subject: [PATCH] Async Operation Catching
@@ -70,7 +70,7 @@ index f876beded..2f4bdc944 100644
              this.entitiesToAdd.add(entity);
          } else {
 diff --git a/src/main/java/net/minecraft/world/entity/EntityLiving.java b/src/main/java/net/minecraft/world/entity/EntityLiving.java
-index d58dac5b5..5d97c425e 100644
+index 3019e91fd..8b52ff3fa 100644
 --- a/src/main/java/net/minecraft/world/entity/EntityLiving.java
 +++ b/src/main/java/net/minecraft/world/entity/EntityLiving.java
 @@ -982,6 +982,7 @@ public abstract class EntityLiving extends Entity {
@@ -157,10 +157,10 @@ index e5cdce069..de2521e11 100644
          int j = MathHelper.floor((axisalignedbb.maxY + 2.0D) / 16.0D);
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 343e8fea9..c334e1471 100644
+index 97ee9a189..409db10d1 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -737,6 +737,7 @@ public final class CraftServer implements Server {
+@@ -736,6 +736,7 @@ public final class CraftServer implements Server {
      public boolean dispatchCommand(CommandSender sender, String commandLine) {
          Validate.notNull(sender, "Sender cannot be null");
          Validate.notNull(commandLine, "CommandLine cannot be null");
@@ -292,5 +292,5 @@ index 000000000..aeed76972
 +    }
 +}
 -- 
-2.25.1
+2.56.1
 

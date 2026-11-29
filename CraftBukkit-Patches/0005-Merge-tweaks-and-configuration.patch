@@ -1,4 +1,4 @@
-From 9b32dff91822e6b37303b4b0a5d38b421da638cd Mon Sep 17 00:00:00 2001
+From 77407c10615eb77f995754bae67dea3f2f0933df Mon Sep 17 00:00:00 2001
 From: md_5 <md_5@live.com.au>
 Date: Sat, 23 Mar 2013 09:46:33 +1100
 Subject: [PATCH] Merge tweaks and configuration
@@ -31,10 +31,10 @@ index d35ee5024..91a0754cf 100644
              } else {
                  a(entityitem, itemstack1, this, itemstack);
 diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-index 43750df52..3fcd60158 100644
+index d6bbee0df..5536b712b 100644
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-@@ -588,6 +588,23 @@ public class CraftEventFactory {
+@@ -591,6 +591,23 @@ public class CraftEventFactory {
          } else if (entity.getBukkitEntity() instanceof org.bukkit.entity.LightningStrike) {
              LightningStrikeEvent.Cause cause = (spawnReason == SpawnReason.COMMAND ? LightningStrikeEvent.Cause.COMMAND : LightningStrikeEvent.Cause.UNKNOWN);
              event = CraftEventFactory.callLightningStrikeEvent((LightningStrike) entity.getBukkitEntity(), cause);
@@ -82,5 +82,5 @@ index fb9c4fc78..8c855cf9b 100644
 +    }
  }
 -- 
-2.25.1
+2.56.1
 

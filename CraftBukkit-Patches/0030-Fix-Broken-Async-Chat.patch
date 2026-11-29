@@ -1,14 +1,14 @@
-From 83ea7b1b28cd7dd8f217e6df7165c1b9e91bbb32 Mon Sep 17 00:00:00 2001
+From 7ff0b81d7c5ece19ec9135b1a76d1a0d39068e2b Mon Sep 17 00:00:00 2001
 From: md_5 <md_5@live.com.au>
 Date: Thu, 5 Dec 2013 13:55:53 +1100
 Subject: [PATCH] Fix Broken Async Chat
 
 
 diff --git a/src/main/java/net/minecraft/network/protocol/game/PacketPlayInChat.java b/src/main/java/net/minecraft/network/protocol/game/PacketPlayInChat.java
-index eec7e266b..a76dd78cf 100644
+index 5446e9496..9da176c19 100644
 --- a/src/main/java/net/minecraft/network/protocol/game/PacketPlayInChat.java
 +++ b/src/main/java/net/minecraft/network/protocol/game/PacketPlayInChat.java
-@@ -29,7 +29,24 @@ public class PacketPlayInChat implements Packet<PacketListenerPlayIn> {
+@@ -28,7 +28,24 @@ public class PacketPlayInChat implements Packet<PacketListenerPlayIn> {
          packetdataserializer.a(this.a);
      }
  
@@ -35,5 +35,5 @@ index eec7e266b..a76dd78cf 100644
      }
  
 -- 
-2.25.1
+2.56.1
 

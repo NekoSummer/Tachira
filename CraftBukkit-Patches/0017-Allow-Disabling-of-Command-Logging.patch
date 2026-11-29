@@ -1,14 +1,14 @@
-From e60efd4db322d76edf5e5828b94b110f842edff3 Mon Sep 17 00:00:00 2001
+From 34a16090576781794096a9fba92af0ddb7b8b970 Mon Sep 17 00:00:00 2001
 From: md_5 <md_5@live.com.au>
 Date: Fri, 21 Jun 2013 18:01:29 +1000
 Subject: [PATCH] Allow Disabling of Command Logging
 
 
 diff --git a/src/main/java/net/minecraft/server/network/PlayerConnection.java b/src/main/java/net/minecraft/server/network/PlayerConnection.java
-index a3d4c46c0..63d60a9f2 100644
+index f26b47783..6e7b8792a 100644
 --- a/src/main/java/net/minecraft/server/network/PlayerConnection.java
 +++ b/src/main/java/net/minecraft/server/network/PlayerConnection.java
-@@ -1873,6 +1873,7 @@ public class PlayerConnection implements PacketListenerPlayIn {
+@@ -1874,6 +1874,7 @@ public class PlayerConnection implements PacketListenerPlayIn {
      private void handleCommand(String s) {
          org.bukkit.craftbukkit.SpigotTimings.playerCommandTimer.startTiming(); // Spigot
          // CraftBukkit start - whole method
@@ -32,5 +32,5 @@ index 2a585d004..1e393421c 100644
 +    }
  }
 -- 
-2.25.1
+2.56.1
 

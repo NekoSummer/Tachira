@@ -1,4 +1,4 @@
-From 67769afd5d5235a5e28bc4e4c1aa624182bc7f4f Mon Sep 17 00:00:00 2001
+From 50d60486d4173285a5f0e27a8a555e3728213a41 Mon Sep 17 00:00:00 2001
 From: md_5 <md_5@live.com.au>
 Date: Sun, 1 Dec 2013 18:18:41 +1100
 Subject: [PATCH] BungeeCord Support
@@ -133,10 +133,10 @@ index e8e5279a2..4c6de2614 100644
          if (getProfileBans().isBanned(gameprofile) && !getProfileBans().get(gameprofile).hasExpired()) {
              GameProfileBanEntry gameprofilebanentry = (GameProfileBanEntry) this.k.get(gameprofile);
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 101aabc5a..91fe4a1fe 100644
+index deeff51fe..81ec402d0 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -660,7 +660,13 @@ public final class CraftServer implements Server {
+@@ -659,7 +659,13 @@ public final class CraftServer implements Server {
  
      @Override
      public long getConnectionThrottle() {
@@ -188,5 +188,5 @@ index 37bf0cec0..642f3a39a 100644
 +    }
  }
 -- 
-2.25.1
+2.56.1
 

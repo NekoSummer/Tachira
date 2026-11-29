@@ -1,4 +1,4 @@
-From c7513a7d0a5da3982fbe4b61da49c5f6829dbf4c Mon Sep 17 00:00:00 2001
+From b0036ff0f416ece88d7720550e96f514f199e47c Mon Sep 17 00:00:00 2001
 From: md_5 <md_5@live.com.au>
 Date: Fri, 21 Jun 2013 19:21:58 +1000
 Subject: [PATCH] Configurable Messages
@@ -43,10 +43,10 @@ index ab572c1a5..95f7a60e1 100644
          }
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index ccdb4e966..d6d0ca659 100644
+index 3a2996661..748484b1f 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -743,11 +743,11 @@ public final class CraftServer implements Server {
+@@ -742,11 +742,11 @@ public final class CraftServer implements Server {
              return true;
          }
  
@@ -104,5 +104,5 @@ index fed02c9b1..60d14fa25 100644
 +    }
  }
 -- 
-2.25.1
+2.56.1
 

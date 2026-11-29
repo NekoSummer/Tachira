@@ -1,14 +1,14 @@
-From ee234134da6bc8eb9ed0ca94629c1187f4fc66b3 Mon Sep 17 00:00:00 2001
+From 4fa97b886d1c791bf7ef54b4cbd6b1c8ca8af024 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Mon, 25 Feb 2019 19:26:56 +1100
 Subject: [PATCH] Add creative mode NBT permissions
 
 
 diff --git a/src/main/java/net/minecraft/server/network/PlayerConnection.java b/src/main/java/net/minecraft/server/network/PlayerConnection.java
-index 60e89c3c6..1a8f4ed15 100644
+index 861f7d3f3..5ce4b27b3 100644
 --- a/src/main/java/net/minecraft/server/network/PlayerConnection.java
 +++ b/src/main/java/net/minecraft/server/network/PlayerConnection.java
-@@ -2556,7 +2556,7 @@ public class PlayerConnection implements PacketListenerPlayIn {
+@@ -2557,7 +2557,7 @@ public class PlayerConnection implements PacketListenerPlayIn {
              ItemStack itemstack = packetplayinsetcreativeslot.getItemStack();
              NBTTagCompound nbttagcompound = itemstack.b("BlockEntityTag");
  
@@ -61,5 +61,5 @@ index 75f8d47a2..525ebf961 100644
      }
  }
 -- 
-2.25.1
+2.56.1
 

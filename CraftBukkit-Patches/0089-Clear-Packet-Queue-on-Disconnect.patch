@@ -1,4 +1,4 @@
-From 118cd52e6b5fb8f333e66bea8fde3a6722f6cd5a Mon Sep 17 00:00:00 2001
+From bf1321ddcb935fe1a4240da769fece4c33c7e457 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Wed, 22 Jul 2015 19:04:37 +1000
 Subject: [PATCH] Clear Packet Queue on Disconnect
@@ -17,10 +17,10 @@ index 2d73e9f60..82d8a163d 100644
  
          }
 diff --git a/src/main/java/net/minecraft/server/network/PlayerConnection.java b/src/main/java/net/minecraft/server/network/PlayerConnection.java
-index 4af18be31..60e89c3c6 100644
+index 9166b4184..861f7d3f3 100644
 --- a/src/main/java/net/minecraft/server/network/PlayerConnection.java
 +++ b/src/main/java/net/minecraft/server/network/PlayerConnection.java
-@@ -1670,7 +1670,7 @@ public class PlayerConnection implements PacketListenerPlayIn {
+@@ -1671,7 +1671,7 @@ public class PlayerConnection implements PacketListenerPlayIn {
          }
  
          // CraftBukkit start
@@ -30,5 +30,5 @@ index 4af18be31..60e89c3c6 100644
          } else if (packet instanceof PacketPlayOutSpawnPosition) {
              PacketPlayOutSpawnPosition packet6 = (PacketPlayOutSpawnPosition) packet;
 -- 
-2.25.1
+2.56.1
 

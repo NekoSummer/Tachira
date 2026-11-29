@@ -1,14 +1,14 @@
-From ef9b8f3789b9d7cf72d0a845aef9d1774a6fc963 Mon Sep 17 00:00:00 2001
+From c8145ccd03ad9fcb609d412f38762d698e0ca2c5 Mon Sep 17 00:00:00 2001
 From: md_5 <md_5@live.com.au>
 Date: Fri, 21 Jun 2013 18:05:54 +1000
 Subject: [PATCH] Allow Disabling of Command TabComplete
 
 
 diff --git a/src/main/java/net/minecraft/commands/CommandDispatcher.java b/src/main/java/net/minecraft/commands/CommandDispatcher.java
-index ee061503a..ddbd4c43b 100644
+index d1f8b0c55..63948c782 100644
 --- a/src/main/java/net/minecraft/commands/CommandDispatcher.java
 +++ b/src/main/java/net/minecraft/commands/CommandDispatcher.java
-@@ -324,6 +324,7 @@ public class CommandDispatcher {
+@@ -325,6 +325,7 @@ public class CommandDispatcher {
      }
  
      public void a(EntityPlayer entityplayer) {
@@ -16,7 +16,7 @@ index ee061503a..ddbd4c43b 100644
          // CraftBukkit start
          // Register Vanilla commands into builtRoot as before
          Map<CommandNode<CommandListenerWrapper>, CommandNode<ICompletionProvider>> map = Maps.newIdentityHashMap(); // Use identity to prevent aliasing issues
-@@ -362,6 +363,7 @@ public class CommandDispatcher {
+@@ -363,6 +364,7 @@ public class CommandDispatcher {
  
          while (iterator.hasNext()) {
              CommandNode<CommandListenerWrapper> commandnode2 = (CommandNode) iterator.next();
@@ -25,10 +25,10 @@ index ee061503a..ddbd4c43b 100644
              if (commandnode2.canUse(commandlistenerwrapper)) {
                  ArgumentBuilder argumentbuilder = commandnode2.createBuilder(); // CraftBukkit - decompile error
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index c23fa4d8a..74abdaafb 100644
+index a924aeae7..3a2996661 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -1730,6 +1730,13 @@ public final class CraftServer implements Server {
+@@ -1727,6 +1727,13 @@ public final class CraftServer implements Server {
      }
  
      public List<String> tabCompleteCommand(Player player, String message, WorldServer world, Vec3D pos) {
@@ -71,5 +71,5 @@ index 1e393421c..fed02c9b1 100644
 +    }
  }
 -- 
-2.25.1
+2.56.1
 

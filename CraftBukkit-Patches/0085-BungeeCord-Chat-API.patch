@@ -1,4 +1,4 @@
-From c1251818496da0e2297ef4158fa9584bcc0d177b Mon Sep 17 00:00:00 2001
+From ebc4c52592fb42856d18dfa219c9413044416090 Mon Sep 17 00:00:00 2001
 From: md_5 <git@md-5.net>
 Date: Sat, 13 Dec 2014 03:06:05 +0100
 Subject: [PATCH] BungeeCord Chat API
@@ -32,10 +32,10 @@ index ebd462840..2bfe15e69 100644
          packetdataserializer.a(this.c);
      }
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index b012e87ad..b28ce2590 100644
+index fddf0b567..f03d83440 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -223,6 +223,8 @@ import org.yaml.snakeyaml.Yaml;
+@@ -222,6 +222,8 @@ import org.yaml.snakeyaml.Yaml;
  import org.yaml.snakeyaml.constructor.SafeConstructor;
  import org.yaml.snakeyaml.error.MarkedYAMLException;
  
@@ -44,7 +44,7 @@ index b012e87ad..b28ce2590 100644
  public final class CraftServer implements Server {
      private final String serverName = "CraftBukkit";
      private final String serverVersion;
-@@ -2082,6 +2084,20 @@ public final class CraftServer implements Server {
+@@ -2079,6 +2081,20 @@ public final class CraftServer implements Server {
          public void restart() {
              org.spigotmc.RestartCommand.restart();
          }
@@ -320,5 +320,5 @@ index 2d403ad21..4cdc504df 100644
  
      @Override
 -- 
-2.25.1
+2.56.1
 
