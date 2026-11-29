@@ -1,0 +1,79 @@
+From 2ed137189b4bb4ed05db033e4f90852784d28984 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 15:11:40 +0800
+Subject: [PATCH] new TachiraCommand
+
+
+diff --git a/src/main/java/org/bukkit/command/SimpleCommandMap.java b/src/main/java/org/bukkit/command/SimpleCommandMap.java
+index 81e4fa57..de753eb1 100644
+--- a/src/main/java/org/bukkit/command/SimpleCommandMap.java
++++ b/src/main/java/org/bukkit/command/SimpleCommandMap.java
+@@ -11,12 +11,7 @@ import java.util.Map;
+ import org.apache.commons.lang.Validate;
+ import org.bukkit.Location;
+ import org.bukkit.Server;
+-import org.bukkit.command.defaults.BukkitCommand;
+-import org.bukkit.command.defaults.HelpCommand;
+-import org.bukkit.command.defaults.PluginsCommand;
+-import org.bukkit.command.defaults.ReloadCommand;
+-import org.bukkit.command.defaults.TimingsCommand;
+-import org.bukkit.command.defaults.VersionCommand;
++import org.bukkit.command.defaults.*;
+ import org.bukkit.entity.Player;
+ import org.bukkit.util.StringUtil;
+ import org.jetbrains.annotations.NotNull;
+@@ -36,6 +31,7 @@ public class SimpleCommandMap implements CommandMap {
+         register("bukkit", new ReloadCommand("reload"));
+         register("bukkit", new PluginsCommand("plugins"));
+         register("bukkit", new TimingsCommand("timings"));
++        register("bukkit", new TachiraCommand("tachira"));
+     }
+ 
+     public void setFallbackCommands() {
+diff --git a/src/main/java/org/bukkit/command/defaults/TachiraCommand.java b/src/main/java/org/bukkit/command/defaults/TachiraCommand.java
+new file mode 100644
+index 00000000..6cb302e0
+--- /dev/null
++++ b/src/main/java/org/bukkit/command/defaults/TachiraCommand.java
+@@ -0,0 +1,38 @@
++package org.bukkit.command.defaults;
++
++import org.bukkit.Bukkit;
++import org.bukkit.ChatColor;
++import org.bukkit.command.CommandSender;
++import org.jetbrains.annotations.NotNull;
++import org.jspecify.annotations.NonNull;
++
++public class TachiraCommand extends BukkitCommand {
++
++    public TachiraCommand(@NotNull String name) {
++        super(name);
++
++        this.description = "Tachira's command";
++        this.usageMessage = "/tachira <options>";
++        this.setPermission("bukkit.command.tachira");
++    }
++
++    @Override
++    public boolean execute(@NonNull CommandSender sender, @NonNull String commandLabel, @NonNull String[] args) {
++        if (!testPermission(sender)) return true;
++
++        if (args.length == 0) {
++            sender.sendMessage("Usage: /tachira <Options>");
++            return true;
++        }
++
++        if (args[0].equalsIgnoreCase("info")) {
++            sender.sendMessage(ChatColor.WHITE + "------------ Server Info ------------");
++            sender.sendMessage(ChatColor.WHITE + "Server name: " + ChatColor.RED + Bukkit.getName());
++            sender.sendMessage(ChatColor.WHITE + "Server Version: " + ChatColor.RED + Bukkit.getBukkitVersion());
++        } else {
++            sender.sendMessage("Usage: /tachira <Options>");
++        }
++
++        return true;
++    }
++}
+-- 
+2.56.1
+
