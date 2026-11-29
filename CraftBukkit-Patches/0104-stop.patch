@@ -1,0 +1,22 @@
+From 5eba68bc389c8c550e0fbdbbc9bf07c035e4774c Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Sun, 29 Nov 2026 16:40:26 +0800
+Subject: [PATCH] stop
+
+
+diff --git a/src/main/java/net/minecraft/server/MinecraftServer.java b/src/main/java/net/minecraft/server/MinecraftServer.java
+index 697725586..635fa4e42 100644
+--- a/src/main/java/net/minecraft/server/MinecraftServer.java
++++ b/src/main/java/net/minecraft/server/MinecraftServer.java
+@@ -889,7 +889,7 @@ public abstract class MinecraftServer extends IAsyncTaskHandlerReentrant<TickTas
+             this.getUserCache().b();
+         }
+         // Spigot end
+-
++        System.exit(0);
+     }
+ 
+     public String getServerIp() {
+-- 
+2.56.1
+
