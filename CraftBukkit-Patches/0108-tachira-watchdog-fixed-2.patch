@@ -1,0 +1,36 @@
+From 17f2458b9b2d5061bcb5cb2bd23131c95261ff11 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Mon, 30 Nov 2026 18:26:20 +0800
+Subject: [PATCH] tachira watchdog fixed-2
+
+
+diff --git a/src/main/java/net/minecraft/server/MinecraftServer.java b/src/main/java/net/minecraft/server/MinecraftServer.java
+index b3b401ad4..21323d93e 100644
+--- a/src/main/java/net/minecraft/server/MinecraftServer.java
++++ b/src/main/java/net/minecraft/server/MinecraftServer.java
+@@ -841,6 +841,9 @@ public abstract class MinecraftServer extends IAsyncTaskHandlerReentrant<TickTas
+             hasStopped = true;
+         }
+         // CraftBukkit end
++        // Tachira start shutting down flushes every pending chunk write; the watchdog must not System.exit() in the middle of that
++        org.spigotmc.WatchdogThread.doStop();
++        // Tachira end
+         MinecraftServer.LOGGER.info("Stopping server");
+         // CraftBukkit start
+         if (this.server != null) {
+diff --git a/src/main/java/net/minecraft/server/dedicated/DedicatedServerProperties.java b/src/main/java/net/minecraft/server/dedicated/DedicatedServerProperties.java
+index 0ecff9f5e..a5af34479 100644
+--- a/src/main/java/net/minecraft/server/dedicated/DedicatedServerProperties.java
++++ b/src/main/java/net/minecraft/server/dedicated/DedicatedServerProperties.java
+@@ -109,7 +109,7 @@ public class DedicatedServerProperties extends PropertyManager<DedicatedServerPr
+         this.maxWorldSize = this.a("max-world-size", (integer) -> {
+             return MathHelper.clamp(integer, 1, 29999984);
+         }, 29999984);
+-        this.syncChunkWrites = this.getBoolean("sync-chunk-writes", true);
++        this.syncChunkWrites = this.getBoolean("sync-chunk-writes", false);
+         this.enableJmxMonitoring = this.getBoolean("enable-jmx-monitoring", false);
+         this.enableStatus = this.getBoolean("enable-status", true);
+         this.entityBroadcastRangePercentage = this.a("entity-broadcast-range-percentage", (integer) -> {
+-- 
+2.56.1
+
