@@ -1,0 +1,101 @@
+From e4d41fd7a500331c4c9e1f8cf29a7ccc5c5501a4 Mon Sep 17 00:00:00 2001
+From: XinYueNeko <3649745663@qq.com>
+Date: Mon, 30 Nov 2026 18:04:27 +0800
+Subject: [PATCH] tachira watchdog fixed
+
+
+diff --git a/src/main/java/net/minecraft/server/MinecraftServer.java b/src/main/java/net/minecraft/server/MinecraftServer.java
+index 4f1179544..b3b401ad4 100644
+--- a/src/main/java/net/minecraft/server/MinecraftServer.java
++++ b/src/main/java/net/minecraft/server/MinecraftServer.java
+@@ -784,15 +784,27 @@ public abstract class MinecraftServer extends IAsyncTaskHandlerReentrant<TickTas
+     public boolean saveChunks(boolean flag, boolean flag1, boolean flag2) {
+         boolean flag3 = false;
+ 
+-        for (Iterator iterator = this.getWorlds().iterator(); iterator.hasNext(); flag3 = true) {
+-            WorldServer worldserver = (WorldServer) iterator.next();
++        // Tachira start - a blocking /save-all flush may legitimately take longer than timeout-time
++        if (flag) {
++            org.spigotmc.WatchdogThread.startSavingWorld();
++        }
+ 
+-            if (!flag) {
+-                MinecraftServer.LOGGER.info("Saving chunks for level '{}'/{}", worldserver, worldserver.getDimensionKey().a());
+-            }
++        try {
++            for (Iterator iterator = this.getWorlds().iterator(); iterator.hasNext(); flag3 = true) {
++                WorldServer worldserver = (WorldServer) iterator.next();
+ 
+-            worldserver.save((IProgressUpdate) null, flag1, worldserver.savingDisabled && !flag2);
++                if (!flag) {
++                    MinecraftServer.LOGGER.info("Saving chunks for level '{}'/{}", worldserver, worldserver.getDimensionKey().a());
++                }
++
++                worldserver.save((IProgressUpdate) null, flag1, worldserver.savingDisabled && !flag2);
++            }
++        } finally {
++            if (flag) {
++                org.spigotmc.WatchdogThread.endSavingWorld();
++            }
+         }
++        // Tachira end
+ 
+         // CraftBukkit start - moved to WorldServer.save
+         /*
+diff --git a/src/main/java/org/spigotmc/WatchdogThread.java b/src/main/java/org/spigotmc/WatchdogThread.java
+index b4eeeb0d0..d2b565009 100644
+--- a/src/main/java/org/spigotmc/WatchdogThread.java
++++ b/src/main/java/org/spigotmc/WatchdogThread.java
+@@ -47,6 +47,40 @@ public class WatchdogThread extends Thread
+         instance.lastTick = monotonicMillis();
+     }
+ 
++    // Tachira start - a /save-all flush blocks the server until every chunk has been written; give it a grace period
++    private static final long SAVE_GRACE_PERIOD = 5L * 60L * 1000L; // 5 minutes
++    private static volatile long savingSince = 0L;
++    private static volatile long lastSaveWarning = 0L;
++
++    public static void startSavingWorld()
++    {
++        savingSince = monotonicMillis();
++        lastSaveWarning = 0L;
++    }
++
++    public static void endSavingWorld()
++    {
++        savingSince = 0L;
++        lastSaveWarning = 0L;
++    }
++
++    private static boolean isSavingWorld()
++    {
++        long since = savingSince;
++        if ( since == 0L || monotonicMillis() - since >= SAVE_GRACE_PERIOD )
++        {
++            return false;
++        }
++        long now = monotonicMillis();
++        if ( now - lastSaveWarning > 30000L )
++        {
++            lastSaveWarning = now;
++            Bukkit.getServer().getLogger().log( Level.WARNING, "The server is saving chunks and has not ticked for " + ( now - instance.lastTick ) + "ms; delaying the watchdog." );
++        }
++        return true;
++    }
++    // Tachira end
++
+     public static void doStop()
+     {
+         if ( instance != null )
+@@ -61,7 +95,7 @@ public class WatchdogThread extends Thread
+         while ( !stopping )
+         {
+             //
+-            if ( lastTick != 0 && timeoutTime > 0 && monotonicMillis() > lastTick + timeoutTime )
++            if ( lastTick != 0 && timeoutTime > 0 && monotonicMillis() > lastTick + timeoutTime && !isSavingWorld() )
+             {
+                 Logger log = Bukkit.getServer().getLogger();
+                 log.log( Level.SEVERE, "------------------------------" );
+-- 
+2.56.1
+
